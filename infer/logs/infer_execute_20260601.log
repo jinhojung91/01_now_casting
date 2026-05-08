@@ -1,0 +1,253 @@
+[2026-06-01 15:45:11] [INFO] ==================================================
+[2026-06-01 15:45:11] [INFO] 🌧️ 스마트 수방시스템 실시간 배치 스크립트 기동
+[2026-06-01 15:45:11] [INFO] ==================================================
+[2026-06-01 15:45:11] [ERROR] ❌ 오류: --live 모드가 아니면 --start와 --end 인수를 반드시 입력해야 합니다.
+[2026-06-01 15:45:19] [INFO] ==================================================
+[2026-06-01 15:45:19] [INFO] 🌧️ 스마트 수방시스템 실시간 배치 스크립트 기동
+[2026-06-01 15:45:19] [INFO] ==================================================
+[2026-06-01 15:45:19] [INFO] ▶ [LIVE 모드] 실시간 단건 추론 타겟 시점: 2026-06-01 15:35
+[2026-06-01 15:45:19] [INFO] ⏳ 멀티모달 강우량 예측 모델 추론 엔진 가동 시작...
+[2026-06-01 15:45:19] [ERROR] 💥 추론 구동 중 치명적 예외 발생: [Errno 2] No such file or directory: './radar_file_paths.csv'
+Traceback (most recent call last):
+  File "C:\Users\onycom\ankus_user_workspace\01_now_casting\infer\inference_execute.py", line 102, in main
+    run_batch_inference(start_time_str, end_time_str, freq='5min')
+  File "C:\Users\onycom\ankus_user_workspace\01_now_casting\infer\onycom\inference.py", line 171, in run_batch_inference
+    df_paths = pd.read_csv("./radar_file_paths.csv", dtype={'slot_tm': str})
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\onycom\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\io\parsers\readers.py", line 873, in read_csv
+    return _read(filepath_or_buffer, kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\onycom\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\io\parsers\readers.py", line 300, in _read
+    parser = TextFileReader(filepath_or_buffer, **kwds)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\onycom\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\io\parsers\readers.py", line 1645, in __init__
+    self._engine = self._make_engine(f, self.engine)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\onycom\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\io\parsers\readers.py", line 1904, in _make_engine
+    self.handles = get_handle(
+                   ^^^^^^^^^^^
+  File "C:\Users\onycom\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\io\common.py", line 926, in get_handle
+    handle = open(
+             ^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: './radar_file_paths.csv'
+[2026-06-01 15:48:39] [INFO] ==================================================
+[2026-06-01 15:48:39] [INFO] 🌧️ 스마트 수방시스템 실시간 배치 스크립트 기동
+[2026-06-01 15:48:39] [INFO] ==================================================
+[2026-06-01 15:48:39] [INFO] ▶ [BATCH 모드] 기간 지정 역산 구동: 2026-05-29 14:20 ~ 2026-05-29 15:15
+[2026-06-01 15:48:39] [INFO] ⏳ 멀티모달 강우량 예측 모델 추론 엔진 가동 시작...
+[2026-06-01 15:48:39] [ERROR] 💥 추론 구동 중 치명적 예외 발생: [Errno 2] No such file or directory: './radar_file_paths.csv'
+Traceback (most recent call last):
+  File "C:\Users\onycom\ankus_user_workspace\01_now_casting\infer\inference_execute.py", line 102, in main
+    run_batch_inference(start_time_str, end_time_str, freq='5min')
+  File "C:\Users\onycom\ankus_user_workspace\01_now_casting\infer\onycom\inference.py", line 171, in run_batch_inference
+    df_paths = pd.read_csv("./radar_file_paths.csv", dtype={'slot_tm': str})
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\onycom\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\io\parsers\readers.py", line 873, in read_csv
+    return _read(filepath_or_buffer, kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\onycom\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\io\parsers\readers.py", line 300, in _read
+    parser = TextFileReader(filepath_or_buffer, **kwds)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\onycom\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\io\parsers\readers.py", line 1645, in __init__
+    self._engine = self._make_engine(f, self.engine)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\onycom\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\io\parsers\readers.py", line 1904, in _make_engine
+    self.handles = get_handle(
+                   ^^^^^^^^^^^
+  File "C:\Users\onycom\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\io\common.py", line 926, in get_handle
+    handle = open(
+             ^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: './radar_file_paths.csv'
+[2026-06-01 16:03:12] [INFO] ==================================================
+[2026-06-01 16:03:12] [INFO] 🌧️ 스마트 수방시스템 실시간 배치 스크립트 기동
+[2026-06-01 16:03:12] [INFO] ==================================================
+[2026-06-01 16:03:12] [INFO] ▶ [BATCH 모드] 기간 지정 역산 구동: 2026-05-29 14:20 ~ 2026-05-29 15:15
+[2026-06-01 16:03:12] [INFO] ⏳ 멀티모달 강우량 예측 모델 추론 엔진 가동 시작...
+[2026-06-01 16:03:12] [INFO] 🎉 지정된 프레임에 대한 추론 및 결과 파일 적재가 성공적으로 완료되었습니다.
+[2026-06-01 16:11:01] [INFO] ==================================================
+[2026-06-01 16:11:01] [INFO] 🌧️ 스마트 수방시스템 실시간 배치 스크립트 기동
+[2026-06-01 16:11:01] [INFO] ==================================================
+[2026-06-01 16:11:01] [INFO] ▶ [BATCH 모드] 기간 지정 역산 구동: 2026-06-01 15:00 ~ 2026-06-01 16:00
+[2026-06-01 16:11:01] [INFO] ⏳ 멀티모달 강우량 예측 모델 추론 엔진 가동 시작...
+[2026-06-01 16:11:11] [INFO] 🎉 지정된 프레임에 대한 추론 및 결과 파일 적재가 성공적으로 완료되었습니다.
+[2026-06-01 16:14:13] [INFO] ==================================================
+[2026-06-01 16:14:13] [INFO] 🌧️ 스마트 수방시스템 실시간 배치 스크립트 기동
+[2026-06-01 16:14:13] [INFO] ==================================================
+[2026-06-01 16:14:13] [INFO] ▶ [BATCH 모드] 기간 지정 역산 구동: 2026-06-01 15:00 ~ 2026-06-01 16:00
+[2026-06-01 16:14:13] [INFO] ⏳ 멀티모달 강우량 예측 모델 추론 엔진 가동 시작...
+[2026-06-01 16:14:22] [INFO] 🎉 지정된 프레임에 대한 추론 및 결과 파일 적재가 성공적으로 완료되었습니다.
+[2026-06-01 16:44:26] [INFO] ==================================================
+[2026-06-01 16:44:26] [INFO] 🌧️ 스마트 수방시스템 실시간 배치 스크립트 기동
+[2026-06-01 16:44:26] [INFO] ==================================================
+[2026-06-01 16:44:26] [INFO] ▶ [BATCH 모드] 기간 지정 역산 구동: 2026-06-01 15:00 ~ 2026-06-01 16:00
+[2026-06-01 16:44:26] [INFO] ⏳ 멀티모달 강우량 예측 모델 추론 엔진 가동 시작...
+[2026-06-01 16:44:29] [INFO] 🎉 지정된 프레임에 대한 추론 및 결과 파일 적재가 성공적으로 완료되었습니다.
+[2026-06-01 16:48:32] [INFO] ==================================================
+[2026-06-01 16:48:32] [INFO] 🌧️ 스마트 수방시스템 실시간 배치 스크립트 기동
+[2026-06-01 16:48:32] [INFO] ==================================================
+[2026-06-01 16:48:32] [INFO] ▶ [BATCH 모드] 기간 지정 역산 구동: 2026-06-01 15:00 ~ 2026-06-01 16:00
+[2026-06-01 16:48:32] [INFO] ⏳ 멀티모달 강우량 예측 모델 추론 엔진 가동 시작...
+[2026-06-01 16:48:47] [INFO] 🎉 지정된 프레임에 대한 추론 및 결과 파일 적재가 성공적으로 완료되었습니다.
+[2026-06-01 16:58:52] [INFO] ==================================================
+[2026-06-01 16:58:52] [INFO] 🌧️ 스마트 수방시스템 실시간 배치 및 연동 스크립트 기동
+[2026-06-01 16:58:52] [INFO] ==================================================
+[2026-06-01 16:58:52] [INFO] ▶ [BATCH 모드] 기간 지정 역산 구동: 2026-06-01 15:00 ~ 2026-06-01 16:00
+[2026-06-01 16:58:52] [INFO] ⏳ 멀티모달 강우량 예측 모델 추론 엔진 가동 시작...
+[2026-06-01 16:59:06] [ERROR] 💥 추론 코어 구동 중 치명적 예외 발생: name 'datetime' is not defined
+Traceback (most recent call last):
+  File "C:\Users\onycom\ankus_user_workspace\01_now_casting\infer\inference_execute.py", line 103, in main
+    df_pred_total, image_list = run_batch_inference(start_time_str, end_time_str, freq='5min')
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\onycom\ankus_user_workspace\01_now_casting\infer\onycom\inference.py", line 240, in run_batch_inference
+    time_dt = datetime.strptime(t, '%Y-%m-%d %H:%M')
+              ^^^^^^^^
+NameError: name 'datetime' is not defined
+[2026-06-01 16:59:55] [INFO] ==================================================
+[2026-06-01 16:59:55] [INFO] 🌧️ 스마트 수방시스템 실시간 배치 및 연동 스크립트 기동
+[2026-06-01 16:59:55] [INFO] ==================================================
+[2026-06-01 16:59:55] [INFO] ▶ [BATCH 모드] 기간 지정 역산 구동: 2026-06-01 15:00 ~ 2026-06-01 16:00
+[2026-06-01 16:59:55] [INFO] ⏳ 멀티모달 강우량 예측 모델 추론 엔진 가동 시작...
+[2026-06-01 17:00:09] [ERROR] 💥 추론 코어 구동 중 치명적 예외 발생: module 'datetime' has no attribute 'strptime'
+Traceback (most recent call last):
+  File "C:\Users\onycom\ankus_user_workspace\01_now_casting\infer\inference_execute.py", line 103, in main
+    df_pred_total, image_list = run_batch_inference(start_time_str, end_time_str, freq='5min')
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\onycom\ankus_user_workspace\01_now_casting\infer\onycom\inference.py", line 241, in run_batch_inference
+    time_dt = datetime.strptime(t, '%Y-%m-%d %H:%M')
+              ^^^^^^^^^^^^^^^^^
+AttributeError: module 'datetime' has no attribute 'strptime'
+[2026-06-01 17:01:15] [INFO] ==================================================
+[2026-06-01 17:01:15] [INFO] 🌧️ 스마트 수방시스템 실시간 배치 및 연동 스크립트 기동
+[2026-06-01 17:01:15] [INFO] ==================================================
+[2026-06-01 17:01:15] [INFO] ▶ [BATCH 모드] 기간 지정 역산 구동: 2026-06-01 15:00 ~ 2026-06-01 16:00
+[2026-06-01 17:01:15] [INFO] ⏳ 멀티모달 강우량 예측 모델 추론 엔진 가동 시작...
+[2026-06-01 17:01:28] [INFO] 📡 생성된 시각화 맵 13건에 대한 웹서버 업로드 세션 기동...
+[2026-06-01 17:01:28] [INFO]  업로드 전송 시작 -> [Time Slot: 202606011500] File: ./results/images/pred_map_202606011500.png
+[2026-06-01 17:01:28] [ERROR] ❌ [Time Slot: 202606011500] 이미지 업로드 중 에러 발생: name 'cite' is not defined
+[2026-06-01 17:01:28] [INFO]  업로드 전송 시작 -> [Time Slot: 202606011505] File: ./results/images/pred_map_202606011505.png
+[2026-06-01 17:01:28] [ERROR] ❌ [Time Slot: 202606011505] 이미지 업로드 중 에러 발생: name 'cite' is not defined
+[2026-06-01 17:01:28] [INFO]  업로드 전송 시작 -> [Time Slot: 202606011510] File: ./results/images/pred_map_202606011510.png
+[2026-06-01 17:01:28] [ERROR] ❌ [Time Slot: 202606011510] 이미지 업로드 중 에러 발생: name 'cite' is not defined
+[2026-06-01 17:01:28] [INFO]  업로드 전송 시작 -> [Time Slot: 202606011515] File: ./results/images/pred_map_202606011515.png
+[2026-06-01 17:01:28] [ERROR] ❌ [Time Slot: 202606011515] 이미지 업로드 중 에러 발생: name 'cite' is not defined
+[2026-06-01 17:01:28] [INFO]  업로드 전송 시작 -> [Time Slot: 202606011520] File: ./results/images/pred_map_202606011520.png
+[2026-06-01 17:01:28] [ERROR] ❌ [Time Slot: 202606011520] 이미지 업로드 중 에러 발생: name 'cite' is not defined
+[2026-06-01 17:01:28] [INFO]  업로드 전송 시작 -> [Time Slot: 202606011525] File: ./results/images/pred_map_202606011525.png
+[2026-06-01 17:01:28] [ERROR] ❌ [Time Slot: 202606011525] 이미지 업로드 중 에러 발생: name 'cite' is not defined
+[2026-06-01 17:01:28] [INFO]  업로드 전송 시작 -> [Time Slot: 202606011530] File: ./results/images/pred_map_202606011530.png
+[2026-06-01 17:01:28] [ERROR] ❌ [Time Slot: 202606011530] 이미지 업로드 중 에러 발생: name 'cite' is not defined
+[2026-06-01 17:01:28] [INFO]  업로드 전송 시작 -> [Time Slot: 202606011535] File: ./results/images/pred_map_202606011535.png
+[2026-06-01 17:01:28] [ERROR] ❌ [Time Slot: 202606011535] 이미지 업로드 중 에러 발생: name 'cite' is not defined
+[2026-06-01 17:01:28] [INFO]  업로드 전송 시작 -> [Time Slot: 202606011540] File: ./results/images/pred_map_202606011540.png
+[2026-06-01 17:01:28] [ERROR] ❌ [Time Slot: 202606011540] 이미지 업로드 중 에러 발생: name 'cite' is not defined
+[2026-06-01 17:01:28] [INFO]  업로드 전송 시작 -> [Time Slot: 202606011545] File: ./results/images/pred_map_202606011545.png
+[2026-06-01 17:01:28] [ERROR] ❌ [Time Slot: 202606011545] 이미지 업로드 중 에러 발생: name 'cite' is not defined
+[2026-06-01 17:01:28] [INFO]  업로드 전송 시작 -> [Time Slot: 202606011550] File: ./results/images/pred_map_202606011550.png
+[2026-06-01 17:01:28] [ERROR] ❌ [Time Slot: 202606011550] 이미지 업로드 중 에러 발생: name 'cite' is not defined
+[2026-06-01 17:01:28] [INFO]  업로드 전송 시작 -> [Time Slot: 202606011555] File: ./results/images/pred_map_202606011555.png
+[2026-06-01 17:01:28] [ERROR] ❌ [Time Slot: 202606011555] 이미지 업로드 중 에러 발생: name 'cite' is not defined
+[2026-06-01 17:01:28] [INFO]  업로드 전송 시작 -> [Time Slot: 202606011600] File: ./results/images/pred_map_202606011600.png
+[2026-06-01 17:01:28] [ERROR] ❌ [Time Slot: 202606011600] 이미지 업로드 중 에러 발생: name 'cite' is not defined
+[2026-06-01 17:01:28] [ERROR] ❌ 이미지 업로드 처리가 정상적으로 완수된 건이 존재하지 않습니다.
+[2026-06-01 17:07:57] [INFO] ==================================================
+[2026-06-01 17:07:57] [INFO] 🌧️ 스마트 수방시스템 실시간 배치 및 연동 스크립트 기동
+[2026-06-01 17:07:57] [INFO] ==================================================
+[2026-06-01 17:07:57] [INFO] ▶ [BATCH 모드] 기간 지정 역산 구동: 2026-06-01 15:00 ~ 2026-06-01 16:00
+[2026-06-01 17:07:57] [INFO] ⏳ 멀티모달 강우량 예측 모델 추론 엔진 가동 시작...
+[2026-06-01 17:08:11] [INFO] 📡 생성된 시각화 맵 13건에 대한 웹서버 업로드 세션 기동...
+[2026-06-01 17:08:11] [INFO]  업로드 전송 시작 -> [Time Slot: 202606011500] File: ./results/images/pred_map_202606011500.png
+[2026-06-01 17:08:11] [ERROR] ❌ [Time Slot: 202606011500] 이미지 업로드 중 에러 발생: "Section 'api_server' not found in onycom\\interface\\config.ini"
+[2026-06-01 17:08:11] [INFO]  업로드 전송 시작 -> [Time Slot: 202606011505] File: ./results/images/pred_map_202606011505.png
+[2026-06-01 17:08:11] [ERROR] ❌ [Time Slot: 202606011505] 이미지 업로드 중 에러 발생: "Section 'api_server' not found in onycom\\interface\\config.ini"
+[2026-06-01 17:08:11] [INFO]  업로드 전송 시작 -> [Time Slot: 202606011510] File: ./results/images/pred_map_202606011510.png
+[2026-06-01 17:08:11] [ERROR] ❌ [Time Slot: 202606011510] 이미지 업로드 중 에러 발생: "Section 'api_server' not found in onycom\\interface\\config.ini"
+[2026-06-01 17:08:11] [INFO]  업로드 전송 시작 -> [Time Slot: 202606011515] File: ./results/images/pred_map_202606011515.png
+[2026-06-01 17:08:11] [ERROR] ❌ [Time Slot: 202606011515] 이미지 업로드 중 에러 발생: "Section 'api_server' not found in onycom\\interface\\config.ini"
+[2026-06-01 17:08:11] [INFO]  업로드 전송 시작 -> [Time Slot: 202606011520] File: ./results/images/pred_map_202606011520.png
+[2026-06-01 17:08:11] [ERROR] ❌ [Time Slot: 202606011520] 이미지 업로드 중 에러 발생: "Section 'api_server' not found in onycom\\interface\\config.ini"
+[2026-06-01 17:08:11] [INFO]  업로드 전송 시작 -> [Time Slot: 202606011525] File: ./results/images/pred_map_202606011525.png
+[2026-06-01 17:08:11] [ERROR] ❌ [Time Slot: 202606011525] 이미지 업로드 중 에러 발생: "Section 'api_server' not found in onycom\\interface\\config.ini"
+[2026-06-01 17:08:11] [INFO]  업로드 전송 시작 -> [Time Slot: 202606011530] File: ./results/images/pred_map_202606011530.png
+[2026-06-01 17:08:11] [ERROR] ❌ [Time Slot: 202606011530] 이미지 업로드 중 에러 발생: "Section 'api_server' not found in onycom\\interface\\config.ini"
+[2026-06-01 17:08:11] [INFO]  업로드 전송 시작 -> [Time Slot: 202606011535] File: ./results/images/pred_map_202606011535.png
+[2026-06-01 17:08:11] [ERROR] ❌ [Time Slot: 202606011535] 이미지 업로드 중 에러 발생: "Section 'api_server' not found in onycom\\interface\\config.ini"
+[2026-06-01 17:08:11] [INFO]  업로드 전송 시작 -> [Time Slot: 202606011540] File: ./results/images/pred_map_202606011540.png
+[2026-06-01 17:08:11] [ERROR] ❌ [Time Slot: 202606011540] 이미지 업로드 중 에러 발생: "Section 'api_server' not found in onycom\\interface\\config.ini"
+[2026-06-01 17:08:11] [INFO]  업로드 전송 시작 -> [Time Slot: 202606011545] File: ./results/images/pred_map_202606011545.png
+[2026-06-01 17:08:11] [ERROR] ❌ [Time Slot: 202606011545] 이미지 업로드 중 에러 발생: "Section 'api_server' not found in onycom\\interface\\config.ini"
+[2026-06-01 17:08:11] [INFO]  업로드 전송 시작 -> [Time Slot: 202606011550] File: ./results/images/pred_map_202606011550.png
+[2026-06-01 17:08:11] [ERROR] ❌ [Time Slot: 202606011550] 이미지 업로드 중 에러 발생: "Section 'api_server' not found in onycom\\interface\\config.ini"
+[2026-06-01 17:08:11] [INFO]  업로드 전송 시작 -> [Time Slot: 202606011555] File: ./results/images/pred_map_202606011555.png
+[2026-06-01 17:08:11] [ERROR] ❌ [Time Slot: 202606011555] 이미지 업로드 중 에러 발생: "Section 'api_server' not found in onycom\\interface\\config.ini"
+[2026-06-01 17:08:11] [INFO]  업로드 전송 시작 -> [Time Slot: 202606011600] File: ./results/images/pred_map_202606011600.png
+[2026-06-01 17:08:11] [ERROR] ❌ [Time Slot: 202606011600] 이미지 업로드 중 에러 발생: "Section 'api_server' not found in onycom\\interface\\config.ini"
+[2026-06-01 17:08:11] [ERROR] ❌ 이미지 업로드 처리가 정상적으로 완수된 건이 존재하지 않습니다.
+[2026-06-01 17:12:24] [INFO] ==================================================
+[2026-06-01 17:12:24] [INFO] 🌧️ 스마트 수방시스템 실시간 배치 및 연동 스크립트 기동
+[2026-06-01 17:12:24] [INFO] ==================================================
+[2026-06-01 17:12:24] [INFO] ▶ [BATCH 모드] 기간 지정 역산 구동: 2026-06-01 15:00 ~ 2026-06-01 16:00
+[2026-06-01 17:12:24] [INFO] ⏳ 멀티모달 강우량 예측 모델 추론 엔진 가동 시작...
+[2026-06-01 17:12:37] [INFO] 📡 생성된 시각화 맵 13건에 대한 웹서버 업로드 세션 기동...
+[2026-06-01 17:12:37] [INFO]  업로드 전송 시작 -> [Time Slot: 202606011500] File: ./results/images/pred_map_202606011500.png
+[2026-06-01 17:12:37] [ERROR] ❌ [Time Slot: 202606011500] 이미지 업로드 중 에러 발생: "Section 'api_server' not found in onycom\\interface\\config.ini"
+[2026-06-01 17:12:37] [INFO]  업로드 전송 시작 -> [Time Slot: 202606011505] File: ./results/images/pred_map_202606011505.png
+[2026-06-01 17:12:37] [ERROR] ❌ [Time Slot: 202606011505] 이미지 업로드 중 에러 발생: "Section 'api_server' not found in onycom\\interface\\config.ini"
+[2026-06-01 17:12:37] [INFO]  업로드 전송 시작 -> [Time Slot: 202606011510] File: ./results/images/pred_map_202606011510.png
+[2026-06-01 17:12:37] [ERROR] ❌ [Time Slot: 202606011510] 이미지 업로드 중 에러 발생: "Section 'api_server' not found in onycom\\interface\\config.ini"
+[2026-06-01 17:12:37] [INFO]  업로드 전송 시작 -> [Time Slot: 202606011515] File: ./results/images/pred_map_202606011515.png
+[2026-06-01 17:12:37] [ERROR] ❌ [Time Slot: 202606011515] 이미지 업로드 중 에러 발생: "Section 'api_server' not found in onycom\\interface\\config.ini"
+[2026-06-01 17:12:37] [INFO]  업로드 전송 시작 -> [Time Slot: 202606011520] File: ./results/images/pred_map_202606011520.png
+[2026-06-01 17:12:37] [ERROR] ❌ [Time Slot: 202606011520] 이미지 업로드 중 에러 발생: "Section 'api_server' not found in onycom\\interface\\config.ini"
+[2026-06-01 17:12:37] [INFO]  업로드 전송 시작 -> [Time Slot: 202606011525] File: ./results/images/pred_map_202606011525.png
+[2026-06-01 17:12:37] [ERROR] ❌ [Time Slot: 202606011525] 이미지 업로드 중 에러 발생: "Section 'api_server' not found in onycom\\interface\\config.ini"
+[2026-06-01 17:12:37] [INFO]  업로드 전송 시작 -> [Time Slot: 202606011530] File: ./results/images/pred_map_202606011530.png
+[2026-06-01 17:12:37] [ERROR] ❌ [Time Slot: 202606011530] 이미지 업로드 중 에러 발생: "Section 'api_server' not found in onycom\\interface\\config.ini"
+[2026-06-01 17:12:37] [INFO]  업로드 전송 시작 -> [Time Slot: 202606011535] File: ./results/images/pred_map_202606011535.png
+[2026-06-01 17:12:37] [ERROR] ❌ [Time Slot: 202606011535] 이미지 업로드 중 에러 발생: "Section 'api_server' not found in onycom\\interface\\config.ini"
+[2026-06-01 17:12:37] [INFO]  업로드 전송 시작 -> [Time Slot: 202606011540] File: ./results/images/pred_map_202606011540.png
+[2026-06-01 17:12:37] [ERROR] ❌ [Time Slot: 202606011540] 이미지 업로드 중 에러 발생: "Section 'api_server' not found in onycom\\interface\\config.ini"
+[2026-06-01 17:12:37] [INFO]  업로드 전송 시작 -> [Time Slot: 202606011545] File: ./results/images/pred_map_202606011545.png
+[2026-06-01 17:12:37] [ERROR] ❌ [Time Slot: 202606011545] 이미지 업로드 중 에러 발생: "Section 'api_server' not found in onycom\\interface\\config.ini"
+[2026-06-01 17:12:37] [INFO]  업로드 전송 시작 -> [Time Slot: 202606011550] File: ./results/images/pred_map_202606011550.png
+[2026-06-01 17:12:37] [ERROR] ❌ [Time Slot: 202606011550] 이미지 업로드 중 에러 발생: "Section 'api_server' not found in onycom\\interface\\config.ini"
+[2026-06-01 17:12:37] [INFO]  업로드 전송 시작 -> [Time Slot: 202606011555] File: ./results/images/pred_map_202606011555.png
+[2026-06-01 17:12:37] [ERROR] ❌ [Time Slot: 202606011555] 이미지 업로드 중 에러 발생: "Section 'api_server' not found in onycom\\interface\\config.ini"
+[2026-06-01 17:12:37] [INFO]  업로드 전송 시작 -> [Time Slot: 202606011600] File: ./results/images/pred_map_202606011600.png
+[2026-06-01 17:12:37] [ERROR] ❌ [Time Slot: 202606011600] 이미지 업로드 중 에러 발생: "Section 'api_server' not found in onycom\\interface\\config.ini"
+[2026-06-01 17:12:37] [ERROR] ❌ 이미지 업로드 처리가 정상적으로 완수된 건이 존재하지 않습니다.
+[2026-06-01 17:14:42] [INFO] ==================================================
+[2026-06-01 17:14:42] [INFO] 🌧️ 스마트 수방시스템 실시간 배치 및 연동 스크립트 기동
+[2026-06-01 17:14:42] [INFO] ==================================================
+[2026-06-01 17:14:42] [INFO] ▶ [BATCH 모드] 기간 지정 역산 구동: 2026-06-01 15:00 ~ 2026-06-01 16:00
+[2026-06-01 17:14:42] [INFO] ⏳ 멀티모달 강우량 예측 모델 추론 엔진 가동 시작...
+[2026-06-01 17:14:56] [INFO] 📡 생성된 시각화 맵 13건에 대한 웹서버 업로드 세션 기동...
+[2026-06-01 17:14:56] [INFO]  업로드 전송 시작 -> [Time Slot: 202606011500] File: ./results/images/pred_map_202606011500.png
+[2026-06-01 17:14:56] [INFO] ✅ 전송 성공: 웹서버 저장경로 -> /upload_images/2026/20260601171454_e72fba26_pred_map_202606011500.png
+[2026-06-01 17:14:56] [INFO]  업로드 전송 시작 -> [Time Slot: 202606011505] File: ./results/images/pred_map_202606011505.png
+[2026-06-01 17:14:56] [INFO] ✅ 전송 성공: 웹서버 저장경로 -> /upload_images/2026/20260601171454_1f160af8_pred_map_202606011505.png
+[2026-06-01 17:14:56] [INFO]  업로드 전송 시작 -> [Time Slot: 202606011510] File: ./results/images/pred_map_202606011510.png
+[2026-06-01 17:14:56] [INFO] ✅ 전송 성공: 웹서버 저장경로 -> /upload_images/2026/20260601171454_3b49b448_pred_map_202606011510.png
+[2026-06-01 17:14:56] [INFO]  업로드 전송 시작 -> [Time Slot: 202606011515] File: ./results/images/pred_map_202606011515.png
+[2026-06-01 17:14:56] [INFO] ✅ 전송 성공: 웹서버 저장경로 -> /upload_images/2026/20260601171454_2e1de616_pred_map_202606011515.png
+[2026-06-01 17:14:56] [INFO]  업로드 전송 시작 -> [Time Slot: 202606011520] File: ./results/images/pred_map_202606011520.png
+[2026-06-01 17:14:56] [INFO] ✅ 전송 성공: 웹서버 저장경로 -> /upload_images/2026/20260601171454_b1e6b36f_pred_map_202606011520.png
+[2026-06-01 17:14:56] [INFO]  업로드 전송 시작 -> [Time Slot: 202606011525] File: ./results/images/pred_map_202606011525.png
+[2026-06-01 17:14:56] [INFO] ✅ 전송 성공: 웹서버 저장경로 -> /upload_images/2026/20260601171455_8ddc46e6_pred_map_202606011525.png
+[2026-06-01 17:14:56] [INFO]  업로드 전송 시작 -> [Time Slot: 202606011530] File: ./results/images/pred_map_202606011530.png
+[2026-06-01 17:14:56] [INFO] ✅ 전송 성공: 웹서버 저장경로 -> /upload_images/2026/20260601171455_c9979322_pred_map_202606011530.png
+[2026-06-01 17:14:56] [INFO]  업로드 전송 시작 -> [Time Slot: 202606011535] File: ./results/images/pred_map_202606011535.png
+[2026-06-01 17:14:56] [INFO] ✅ 전송 성공: 웹서버 저장경로 -> /upload_images/2026/20260601171455_43521fdd_pred_map_202606011535.png
+[2026-06-01 17:14:56] [INFO]  업로드 전송 시작 -> [Time Slot: 202606011540] File: ./results/images/pred_map_202606011540.png
+[2026-06-01 17:14:56] [INFO] ✅ 전송 성공: 웹서버 저장경로 -> /upload_images/2026/20260601171455_17b1956b_pred_map_202606011540.png
+[2026-06-01 17:14:56] [INFO]  업로드 전송 시작 -> [Time Slot: 202606011545] File: ./results/images/pred_map_202606011545.png
+[2026-06-01 17:14:56] [INFO] ✅ 전송 성공: 웹서버 저장경로 -> /upload_images/2026/20260601171455_b900796f_pred_map_202606011545.png
+[2026-06-01 17:14:56] [INFO]  업로드 전송 시작 -> [Time Slot: 202606011550] File: ./results/images/pred_map_202606011550.png
+[2026-06-01 17:14:56] [INFO] ✅ 전송 성공: 웹서버 저장경로 -> /upload_images/2026/20260601171455_47d3db64_pred_map_202606011550.png
+[2026-06-01 17:14:56] [INFO]  업로드 전송 시작 -> [Time Slot: 202606011555] File: ./results/images/pred_map_202606011555.png
+[2026-06-01 17:14:56] [INFO] ✅ 전송 성공: 웹서버 저장경로 -> /upload_images/2026/20260601171455_b7a7737b_pred_map_202606011555.png
+[2026-06-01 17:14:56] [INFO]  업로드 전송 시작 -> [Time Slot: 202606011600] File: ./results/images/pred_map_202606011600.png
+[2026-06-01 17:14:56] [INFO] ✅ 전송 성공: 웹서버 저장경로 -> /upload_images/2026/20260601171455_66077da6_pred_map_202606011600.png
+[2026-06-01 17:14:56] [INFO] ==================================================
+[2026-06-01 17:14:56] [INFO] 🎉 모든 연동 파이프라인 태스크가 성공적으로 완수되었습니다.
+[2026-06-01 17:14:56] [INFO] 📁 [웹업로드 매핑 DF 완료]: C:\Users\onycom\ankus_user_workspace\01_now_casting\infer\results\image_web_url_mapping.csv
+[2026-06-01 17:14:56] [INFO] ==================================================

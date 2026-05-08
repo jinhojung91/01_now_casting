@@ -1,0 +1,45 @@
+[2026-05-29 17:34:29] [INFO] ==================================================
+[2026-05-29 17:34:29] [INFO] 🌧️ 스마트 수방시스템 실시간 배치 스크립트 기동
+[2026-05-29 17:34:29] [INFO] ==================================================
+[2026-05-29 17:34:29] [ERROR] ❌ 오류: --live 모드가 아니면 --start와 --end 인수를 반드시 입력해야 합니다.
+[2026-05-29 17:35:36] [INFO] ==================================================
+[2026-05-29 17:35:36] [INFO] 🌧️ 스마트 수방시스템 실시간 배치 스크립트 기동
+[2026-05-29 17:35:36] [INFO] ==================================================
+[2026-05-29 17:35:36] [INFO] ▶ [BATCH 모드] 기간 지정 역산 구동: 2025-09-01 00:00 ~ 2025-09-01 00:30
+[2026-05-29 17:35:36] [INFO] ⏳ 멀티모달 강우량 예측 모델 추론 엔진 가동 시작...
+[2026-05-29 17:35:36] [ERROR] 💥 추론 구동 중 치명적 예외 발생: module 'onycom.config' has no attribute 'MODEL_SAVE_PATH'
+Traceback (most recent call last):
+  File "C:\Users\onycom\ankus_user_workspace\01_now_casting\infer\inference_execute.py", line 102, in main
+    run_batch_inference(start_time_str, end_time_str, freq='5min')
+  File "C:\Users\onycom\ankus_user_workspace\01_now_casting\infer\onycom\inference.py", line 163, in run_batch_inference
+    if not os.path.exists(config.MODEL_SAVE_PATH):
+                          ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'onycom.config' has no attribute 'MODEL_SAVE_PATH'
+[2026-05-29 17:38:56] [INFO] ==================================================
+[2026-05-29 17:38:56] [INFO] 🌧️ 스마트 수방시스템 실시간 배치 스크립트 기동
+[2026-05-29 17:38:56] [INFO] ==================================================
+[2026-05-29 17:38:56] [INFO] ▶ [BATCH 모드] 기간 지정 역산 구동: 2025-09-01 00:00 ~ 2025-09-01 00:30
+[2026-05-29 17:38:56] [INFO] ⏳ 멀티모달 강우량 예측 모델 추론 엔진 가동 시작...
+[2026-05-29 17:38:56] [ERROR] 💥 추론 구동 중 치명적 예외 발생: [Errno 2] No such file or directory: './radar_file_paths.csv'
+Traceback (most recent call last):
+  File "C:\Users\onycom\ankus_user_workspace\01_now_casting\infer\inference_execute.py", line 102, in main
+    run_batch_inference(start_time_str, end_time_str, freq='5min')
+  File "C:\Users\onycom\ankus_user_workspace\01_now_casting\infer\onycom\inference.py", line 171, in run_batch_inference
+    df_paths = pd.read_csv("./radar_file_paths.csv", dtype={'slot_tm': str})
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\onycom\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\io\parsers\readers.py", line 873, in read_csv
+    return _read(filepath_or_buffer, kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\onycom\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\io\parsers\readers.py", line 300, in _read
+    parser = TextFileReader(filepath_or_buffer, **kwds)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\onycom\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\io\parsers\readers.py", line 1645, in __init__
+    self._engine = self._make_engine(f, self.engine)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\onycom\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\io\parsers\readers.py", line 1904, in _make_engine
+    self.handles = get_handle(
+                   ^^^^^^^^^^^
+  File "C:\Users\onycom\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\io\common.py", line 926, in get_handle
+    handle = open(
+             ^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: './radar_file_paths.csv'
