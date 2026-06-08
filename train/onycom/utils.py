@@ -1,5 +1,19 @@
 import os
 import sys
+<<<<<<< HEAD
+import numpy as np
+import h3
+from pyproj import Transformer
+from scipy.spatial import cKDTree
+import torch
+
+import glob
+from PIL import Image
+from concurrent.futures import ThreadPoolExecutor
+from tqdm import tqdm
+
+from . import config
+=======
 # sys.path.append('C:/Users/onycom/ankus_user_workspace/01_now_casting')
 import numpy as np
 import h3
@@ -15,6 +29,7 @@ from tqdm import tqdm
 
 # import train.onycom.config as config
 import onycom.config as config
+>>>>>>> f739e004b054102fcfb4858dcc017a1346f7bcbc
 
 class RadarSpatialMapper:
     def __init__(self):
@@ -107,6 +122,87 @@ def get_metropolitan_bbox(obs_meta):
 
 
 # ========================================================
+<<<<<<< HEAD
+# 3-1. 공간 보간법 알고리즘 (코어 엔진 - 수정 없음, 완벽함)
+# ========================================================
+def optimized_idw_interpolation(aws_coords, aws_values, target_coords, k=3, p=2.0):
+    DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    torch.backends.cudnn.benchmark = True 
+
+    tree = cKDTree(aws_coords)
+    actual_k = min(k, len(aws_coords))
+    distances, indices = tree.query(target_coords, k=actual_k)
+    
+    if actual_k == 1:
+        distances = distances.reshape(-1, 1)
+        indices = indices.reshape(-1, 1)
+
+    distances_tensor = torch.tensor(distances, dtype=torch.float32, device=DEVICE)
+    distances_tensor = torch.clamp(distances_tensor, min=1e-6)
+    
+    knn_values = torch.tensor(aws_values[indices], dtype=torch.float32, device=DEVICE)
+    
+    weights = 1.0 / (distances_tensor ** p)
+    
+    numerator = torch.sum(weights * knn_values, dim=1)
+    denominator = torch.sum(weights, dim=1)
+    
+    return (numerator / denominator).cpu().numpy()
+
+
+# ========================================================
+# 3-2. 데이터프레임 적용 로직 (0인 시간대 패스 로직 추가)
+# ========================================================
+def fill_missing_rainfall_with_idw(df, time_col='time', lat_col='lat', lon_col='lon', val_col='max_rn_60m', k=3, p=2.0):
+    """
+    시간대별로 그룹화하여 결측치를 IDW로 채우되, 
+    비가 오지 않은 시간대(총합 0)는 연산을 스킵하고 0으로 채우는 함수
+    """
+    result_df = df.copy()
+    
+    for current_time in result_df[time_col].unique():
+        time_mask = result_df[time_col] == current_time
+        time_df = result_df[time_mask]
+        
+        valid_mask = time_df[val_col].notna()
+        missing_mask = time_df[val_col].isna()
+        
+        # 1. 보간할 결측치가 아예 없으면 패스 (이전 단계에서 모두 0으로 채운 경우 등)
+        if not missing_mask.any():
+            continue
+            
+        # 2. 참조할 정상 데이터가 하나도 없으면 보간 불가하므로 패스
+        if not valid_mask.any():
+            continue
+            
+        # 3. [최적화 추가] 정상 관측치의 강수량 총합이 0.0인 경우 
+        # (비가 오지 않은 시간대이므로 IDW 연산을 스킵하고 남은 결측치를 0으로 채움)
+        if time_df.loc[valid_mask, val_col].sum() == 0.0:
+            target_index = time_df[missing_mask].index
+            result_df.loc[target_index, val_col] = 0.0
+            # print(f"[{current_time}] 비가 오지 않은 시간대: IDW 패스 및 0으로 채움") # 디버깅용
+            continue
+            
+        # ----------------------------------------------------
+        # 4. 강수량이 존재하는 경우에만 IDW 코어 엔진 호출
+        # ----------------------------------------------------
+        valid_data = time_df[valid_mask]
+        missing_data = time_df[missing_mask]
+        
+        aws_coords = valid_data[[lat_col, lon_col]].values
+        aws_values = valid_data[val_col].values
+        target_coords = missing_data[[lat_col, lon_col]].values
+        
+        actual_k = min(k, len(aws_coords)) 
+        
+        # optimized_idw_interpolation 함수 호출
+        predicted_values = optimized_idw_interpolation(aws_coords, aws_values, target_coords, k=actual_k, p=p)
+        
+        target_index = time_df[missing_mask].index
+        result_df.loc[target_index, val_col] = predicted_values
+        
+    return result_df
+=======
 # 3. 공간 보간법 알고리즘
 # ========================================================
 def optimized_idw_interpolation(aws_coords, aws_values, target_coords, k=3, p=2.0):
@@ -144,6 +240,7 @@ def optimized_idw_interpolation(aws_coords, aws_values, target_coords, k=3, p=2.
     # 계산이 끝난 결과를 다시 CPU의 numpy 배열로 내려서 반환합니다.
     return interpolated_values.cpu().numpy()
 
+>>>>>>> f739e004b054102fcfb4858dcc017a1346f7bcbc
 
 def apply_radar_mask(interpolated_rain_map, radar_image, threshold=0.01):
     """

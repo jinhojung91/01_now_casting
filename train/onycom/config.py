@@ -12,6 +12,12 @@ AWS_CSV_TRAIN = "C:/Users/onycom/ankus_user_workspace/01_now_casting/train/src/d
 AWS_CSV = AWS_CSV_TRAIN # train.py에서 사용하는 변수명 통일
 AWS_CSV_INFER = "C:/seoul/src/data/AWS/TB_RAIN_25.csv"
 EVAL_HISTORY_CSV = "C:/seoul/src/data/eval_history_final.csv"
+<<<<<<< HEAD
+CONFIG_PATH = "C:/Users/onycom/ankus_user_workspace/01_now_casting/train/onycom/interface/config.ini"
+TRAIN_MODEL_SAVE_PATH = "C:/seoul/src/models"
+INFER_MODEL_SAVE_PATH = "C:/Users/onycom/ankus_user_workspace/01_now_casting/infer/onycom/model"
+=======
+>>>>>>> f739e004b054102fcfb4858dcc017a1346f7bcbc
 
 # 데이터 차원 및 파라미터
 FRAMES = 12          
@@ -65,7 +71,14 @@ C4_LUT = {
 LEAD_TIME = 30
 THRESHOLD = 3
 
+<<<<<<< HEAD
+TRAIN_START_DATE = "2025-07-01" #"2024-06-01"
+TRAIN_END_DATE   = "2025-07-31"#"2025-08-31"
+VAL_START_DATE   = "2025-08-01"#"2025-09-01"
+VAL_END_DATE     = "2025-08-31"#"2025-09-30"
+=======
 TRAIN_START_DATE = "2024-06-01"
 TRAIN_END_DATE   = "2025-08-31"
 VAL_START_DATE   = "2025-09-01"
 VAL_END_DATE     = "2025-09-30"
+>>>>>>> f739e004b054102fcfb4858dcc017a1346f7bcbc

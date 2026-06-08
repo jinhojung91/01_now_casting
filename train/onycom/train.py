@@ -10,10 +10,19 @@ from tqdm import tqdm
 from datetime import timedelta
 import h3
 
+<<<<<<< HEAD
+import onycom.config as config
+# import config
+from onycom.model import HybridLoss, RainfallForecastModel, MultimodalRainfallModel
+from onycom.utils import mapper, load_npy_rain_map, get_metropolitan_bbox
+from onycom.interface.util.db.postgres import fetch_dataframe, insert_dataframe
+
+=======
 # import train.onycom.config as config
 import onycom.config as config
 from onycom.model import HybridLoss, RainfallForecastModel, MultimodalRainfallModel
 from onycom.utils import mapper, load_npy_rain_map, get_metropolitan_bbox
+>>>>>>> f739e004b054102fcfb4858dcc017a1346f7bcbc
 
 # =========================================================
 # 1. 환경 및 하이퍼파라미터
@@ -28,6 +37,16 @@ torch.backends.cudnn.benchmark = True
 # =========================================================
 # 3. 데이터 로더 (타겟 변수 동적 적용)
 # =========================================================
+<<<<<<< HEAD
+def prepare_y_pivots(df, start_date, end_date):
+    # df = pd.read_csv(csv_path, low_memory=False, 
+    #                  usecols=['obs_id', 'time_5min', 'h3_7', 'RN_15M', 'RN_60M'], 
+    #                  dtype={'h3_7': str, 'obs_id': str}).dropna(subset=['h3_7'])
+    df["time"] = pd.to_datetime(df["time"])
+    df = df[(df["time"] >= start_date) & (df["time"] <= end_date)].sort_values(["obs_id", "time"])
+    
+    rn15, rn60, obs, time = df['rn_15m'].values, df['rn_60m'].values, df['obs_id'].values, df['time'].values
+=======
 def prepare_y_pivots(csv_path, start_date, end_date):
     df = pd.read_csv(csv_path, low_memory=False, 
                      usecols=['obs_id', 'time', 'h3', 'RN_15M', 'RN_60M'], 
@@ -36,6 +55,7 @@ def prepare_y_pivots(csv_path, start_date, end_date):
     df = df[(df["time"] >= start_date) & (df["time"] <= end_date)].sort_values(["obs_id", "time"])
     
     rn15, rn60, obs, time = df['RN_15M'].values, df['RN_60M'].values, df['obs_id'].values, df['time'].values
+>>>>>>> f739e004b054102fcfb4858dcc017a1346f7bcbc
     f_max15, f_max60 = np.zeros(len(df)), np.zeros(len(df))
     limit = np.timedelta64(60, 'm')
     
@@ -44,17 +64,23 @@ def prepare_y_pivots(csv_path, start_date, end_date):
         f_max15[:-i] = np.where(m, np.maximum(f_max15[:-i], rn15[i:]), f_max15[:-i])
         f_max60[:-i] = np.where(m, np.maximum(f_max60[:-i], rn60[i:]), f_max60[:-i])
 
-    # 🚨 [수정] 외부에서 받은 THRESHOLD 변수로 기준 판별 (1시간 누적은 임계값의 2배로 자동 스케일링)
+    # [수정] 외부에서 받은 THRESHOLD 변수로 기준 판별 (1시간 누적은 임계값의 2배로 자동 스케일링)
     df['label'] = ((f_max15 >= config.THRESHOLD) | (f_max60 >= config.THRESHOLD * 2.0)).astype(int)
     
     pivot_y = df.pivot_table(index='time', columns='obs_id', values='label').fillna(-1)
     
     # AWS Sequence 데이터 (Model V2용)
+<<<<<<< HEAD
+    pivot_aws = df.pivot_table(index='time', columns='obs_id', values='rn_15m').fillna(0)
+
+    # pivot_y.index = pivot_y.index - pd.Timedelta(minutes=config.LEAD_TIME)
+=======
     pivot_aws = df.pivot_table(index='time', columns='obs_id', values='RN_15M').fillna(0)
 
     # 🚨 [핵심 수정: Time Shift] 
     # 정답지의 시간 인덱스를 LEAD_TIME만큼 과거로 당겨버립니다.
     pivot_y.index = pivot_y.index - pd.Timedelta(minutes=config.LEAD_TIME)
+>>>>>>> f739e004b054102fcfb4858dcc017a1346f7bcbc
     
     obs_meta = df.drop_duplicates(subset=['obs_id']).set_index('obs_id').to_dict('index')
     
@@ -130,9 +156,15 @@ class RainfallDataset(Dataset):
 # =========================================================
 # 4. 학습 루프
 # =========================================================
+<<<<<<< HEAD
+def train(df, train_start, train_end, val_start, val_end, use_model_v2=False):
+    pivot_y_train, pivot_aws_train, obs_meta = prepare_y_pivots(df, train_start, train_end)
+    pivot_y_val, pivot_aws_val, _            = prepare_y_pivots(df, val_start, val_end)
+=======
 def train(use_model_v2=False):
     pivot_y_train, pivot_aws_train, obs_meta = prepare_y_pivots(config.AWS_CSV, config.TRAIN_START_DATE, config.TRAIN_END_DATE)
     pivot_y_val, pivot_aws_val, _           = prepare_y_pivots(config.AWS_CSV, config.VAL_START_DATE, config.VAL_END_DATE)
+>>>>>>> f739e004b054102fcfb4858dcc017a1346f7bcbc
     bbox = get_metropolitan_bbox(obs_meta)
     
     def balance_sampling(pivot_df, target_total):
@@ -145,11 +177,21 @@ def train(use_model_v2=False):
         np.random.shuffle(res)
         return res
 
+<<<<<<< HEAD
+    print(f"\n[1/2] 학습 데이터 적재 중 (50:50 샘플링)")
+    train_loader = DataLoader(RainfallDataset(pivot_y_train, pivot_aws_train, obs_meta, bbox, balance_sampling(pivot_y_train, config.MAX_TIMESTAMPS)), batch_size=8, shuffle=True)
+
+    
+    print("\n[2/2] 검증 데이터 적재 중...")
+    val_loader   = DataLoader(RainfallDataset(pivot_y_val, pivot_aws_val, obs_meta, bbox, balance_sampling(pivot_y_val, config.MAX_TIMESTAMPS//2)), batch_size=8)
+    
+=======
     print(f"\n[1/2] 학습 데이터 적재 중 (50:50 샘플링) - {config.LEAD_TIME}분 뒤 타겟...")
     train_loader = DataLoader(RainfallDataset(pivot_y_train, pivot_aws_train, obs_meta, bbox, balance_sampling(pivot_y_train, config.MAX_TIMESTAMPS)), batch_size=8, shuffle=True)
     print("\n[2/2] 검증 데이터 적재 중...")
     val_loader   = DataLoader(RainfallDataset(pivot_y_val, pivot_aws_val, obs_meta, bbox, balance_sampling(pivot_y_val, config.MAX_TIMESTAMPS//2)), batch_size=8)
     
+>>>>>>> f739e004b054102fcfb4858dcc017a1346f7bcbc
     if use_model_v2:
         # AWS 입력 사이즈는 관측소 개수에 맞춰 동적 설정
         num_obs = len(obs_meta)
@@ -198,11 +240,11 @@ def train(use_model_v2=False):
                     v_loss += criterion(model(x_radar.to(DEVICE)), y.to(DEVICE)).item()
         
         avg_v_loss = v_loss / len(val_loader)
-        print(f"✅ Epoch {epoch+1} 완료 | Val Loss: {avg_v_loss:.4f}")
+        print(f"Epoch {epoch+1} 완료 | Val Loss: {avg_v_loss:.4f}")
         if avg_v_loss < best_loss:
             best_loss = avg_v_loss
             torch.save(model.state_dict(), config.MODEL_SAVE_PATH)
-            print(f"⭐ Best Model Saved! ({config.MODEL_SAVE_PATH})")
+            print(f" Best Model Saved! ({config.MODEL_SAVE_PATH})")
 
 if __name__ == "__main__":
     train()
