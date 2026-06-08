@@ -1,5 +1,6 @@
 import os
 import sys
+<<<<<<< HEAD
 import numpy as np
 import h3
 from pyproj import Transformer
@@ -12,6 +13,23 @@ from concurrent.futures import ThreadPoolExecutor
 from tqdm import tqdm
 
 from . import config
+=======
+# sys.path.append('C:/Users/onycom/ankus_user_workspace/01_now_casting')
+import numpy as np
+import h3
+from pyproj import Transformer
+from scipy.spatial import cKDTree  # 추가: KD-Tree 탐색용
+import torch                       # 추가: 텐서 병렬 연산용
+
+import glob
+from PIL import Image
+from scipy.spatial import cKDTree
+from concurrent.futures import ThreadPoolExecutor
+from tqdm import tqdm
+
+# import train.onycom.config as config
+import onycom.config as config
+>>>>>>> f739e004b054102fcfb4858dcc017a1346f7bcbc
 
 class RadarSpatialMapper:
     def __init__(self):
@@ -104,6 +122,7 @@ def get_metropolitan_bbox(obs_meta):
 
 
 # ========================================================
+<<<<<<< HEAD
 # 3-1. 공간 보간법 알고리즘 (코어 엔진 - 수정 없음, 완벽함)
 # ========================================================
 def optimized_idw_interpolation(aws_coords, aws_values, target_coords, k=3, p=2.0):
@@ -183,6 +202,45 @@ def fill_missing_rainfall_with_idw(df, time_col='time', lat_col='lat', lon_col='
         result_df.loc[target_index, val_col] = predicted_values
         
     return result_df
+=======
+# 3. 공간 보간법 알고리즘
+# ========================================================
+def optimized_idw_interpolation(aws_coords, aws_values, target_coords, k=3, p=2.0):
+    """
+    초고속 역거리 가중법 (IDW) 보간 함수
+    - aws_coords: 관측소의 [X, Y] 좌표 (numpy 배열)
+    - aws_values: 관측소의 실제 강우량 (numpy 배열)
+    - target_coords: 값을 추정해야 할 빈칸(H3 셀)의 좌표들
+    - k: 참조할 주변 관측소의 개수 (보통 3~5개)
+    - p: 거리 가중치 지수 (보통 2.0)
+    """
+    DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    torch.backends.cudnn.benchmark = True 
+
+    # 1단계: KD-Tree를 이용한 초고속 이웃 탐색 (CPU)
+    tree = cKDTree(aws_coords)
+    distances, indices = tree.query(target_coords, k=k)
+    
+    # 2단계: PyTorch 텐서 변환 (config.DEVICE를 활용하여 GPU/CPU 자동 할당)
+    # 거리가 0인 경우(관측소와 타겟이 완벽히 겹침) 무한대 에러 방지용으로 아주 작은 값을 더해줍니다.
+    distances_tensor = torch.tensor(distances, dtype=torch.float32, device=DEVICE)
+    distances_tensor = torch.clamp(distances_tensor, min=1e-6)
+    
+    # 찾은 인덱스를 바탕으로 해당 관측소의 실제 강우량 수치들을 가져와 GPU에 올립니다.
+    knn_values = torch.tensor(aws_values[indices], dtype=torch.float32, device=DEVICE)
+    
+    # 3단계: GPU 병렬 벡터화 연산 (For문 없이 한 번에 계산)
+    weights = 1.0 / (distances_tensor ** p)
+    
+    numerator = torch.sum(weights * knn_values, dim=1)   # 분자
+    denominator = torch.sum(weights, dim=1)              # 분모
+    
+    interpolated_values = numerator / denominator
+    
+    # 계산이 끝난 결과를 다시 CPU의 numpy 배열로 내려서 반환합니다.
+    return interpolated_values.cpu().numpy()
+
+>>>>>>> f739e004b054102fcfb4858dcc017a1346f7bcbc
 
 def apply_radar_mask(interpolated_rain_map, radar_image, threshold=0.01):
     """
